@@ -23,12 +23,21 @@ jobs:
         run: |
           pip install fastapi uvicorn pydantic python-jose sqlalchemy \
                       psycopg2-binary xgboost numpy scikit-learn \
-                      httpx pytest pytest-cov
+                      httpx pytest pytest-cov anyio
 
-      - name: Copy model file
+      - name: Create dummy model for CI
         run: |
           mkdir -p phase5/models
-          cp phase3/models/xgboost_detector.json phase5/models/ 2>/dev/null || true
+          python -c "
+          import xgboost as xgb
+          import numpy as np
+          X = np.random.rand(100, 11).astype(np.float32)
+          y = np.random.randint(0, 2, 100)
+          model = xgb.XGBClassifier(n_estimators=10, use_label_encoder=False, eval_metric='logloss')
+          model.fit(X, y)
+          model.save_model('phase5/models/hardened_xgboost.json')
+          print('Dummy model created')
+          "
 
       - name: Run detection regression tests
         run: |
