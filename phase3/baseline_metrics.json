@@ -1,0 +1,6 @@
+{
+  "baseline_f1": 0.0306,
+  "baseline_precision": 0.0155,
+  "baseline_recall": 0.9078,
+  "target_ml_f1": 0.1806
+}

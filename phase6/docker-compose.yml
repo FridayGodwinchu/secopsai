@@ -1,0 +1,106 @@
+version: "3.9"
+
+# SecOpsAI — Phase 6 Full Stack
+# Adds Prometheus and Grafana to the Phase 5 stack
+#
+# Usage:
+#   docker-compose up -d
+#   Grafana:    http://localhost:3000  (admin/admin)
+#   Prometheus: http://localhost:9090
+#   API:        http://localhost:8000
+#   API Docs:   http://localhost:8000/docs
+
+services:
+
+  # ── Detection API (Phase 5) ────────────────────────────────────────────────
+  api:
+    build:
+      context: ../phase5
+    container_name: secopsai-api
+    ports:
+      - "8000:8000"
+    environment:
+      SECOPSAI_JWT_SECRET: "dev-secret-change-in-production-CHANGE-ME"
+      SECOPSAI_API_KEYS: "demo-key-soc-analyst:soc_analyst,demo-key-admin:admin"
+      SECOPSAI_DATABASE_URL: "postgresql://secopsai_app:app_pass_change_in_prod@postgres:5432/secopsai"
+      SECOPSAI_RATE_LIMIT: "100"
+    depends_on:
+      - postgres
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+
+  # ── Prometheus metrics scraper ─────────────────────────────────────────────
+  prometheus:
+    image: prom/prometheus:v2.52.0
+    container_name: secopsai-prometheus
+    ports:
+      - "9090:9090"
+    volumes:
+      - ./prometheus.yml:/etc/prometheus/prometheus.yml
+      - prometheus_data:/prometheus
+    command:
+      - "--config.file=/etc/prometheus/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--web.enable-lifecycle"
+    restart: unless-stopped
+
+  # ── Grafana dashboard ──────────────────────────────────────────────────────
+  grafana:
+    image: grafana/grafana:10.4.0
+    container_name: secopsai-grafana
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: secopsai-admin
+      GF_USERS_ALLOW_SIGN_UP: "false"
+    volumes:
+      - grafana_data:/var/lib/grafana
+      - ./grafana_dashboard.json:/var/lib/grafana/dashboards/secopsai.json
+      - ./grafana_provisioning:/etc/grafana/provisioning
+    depends_on:
+      - prometheus
+    restart: unless-stopped
+
+  # ── PostgreSQL ─────────────────────────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: secopsai-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: secopsai
+      POSTGRES_USER: secopsai
+      POSTGRES_PASSWORD: secopsai_dev_pass
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ../phase\ 2/init_db.sql:/docker-entrypoint-initdb.d/init_db.sql
+    restart: unless-stopped
+
+  # ── Kafka + Zookeeper (Phase 2 pipeline) ──────────────────────────────────
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.0
+    container_name: secopsai-zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+    restart: unless-stopped
+
+  kafka:
+    image: confluentinc/cp-kafka:7.6.0
+    container_name: secopsai-kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+    restart: unless-stopped
+
+volumes:
+  postgres_data:
+  prometheus_data:
+  grafana_data:

@@ -1,0 +1,32 @@
+**/data/raw/
+**/data/*.parquet
+**/data/*.csv
+
+# Data files - too large for GitHub
+phase2/data/raw/
+phase2/data/features.parquet
+phase4/adversarial_examples/
+phase3/mlruns/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+*.egg-info/
+
+# Secrets and logs
+*.env
+audit_log.jsonl
+containment_block_list.jsonl
+containment_isolated_hosts.jsonl
+demo_results.json
+
+# Large model files
+phase4/models/
+phase3/models/
+phase5/models/
+
+# Dataset zip
+*.zip
+GeneratedLabelledFlows/

@@ -1,0 +1,94 @@
+{
+  "clean_f1": 1.0,
+  "pre_metrics": [
+    {
+      "attack": "FGSM",
+      "orig_f1": 1.0,
+      "adv_f1": 1.0,
+      "f1_drop": 0.0,
+      "orig_accuracy": 1.0,
+      "adv_accuracy": 1.0,
+      "evasion_rate": 0.0,
+      "survived": true
+    },
+    {
+      "attack": "PGD",
+      "orig_f1": 1.0,
+      "adv_f1": 1.0,
+      "f1_drop": 0.0,
+      "orig_accuracy": 1.0,
+      "adv_accuracy": 1.0,
+      "evasion_rate": 0.0,
+      "survived": true
+    },
+    {
+      "attack": "HopSkipJump",
+      "orig_f1": 1.0,
+      "adv_f1": 1.0,
+      "f1_drop": 0.0,
+      "orig_accuracy": 1.0,
+      "adv_accuracy": 1.0,
+      "evasion_rate": 0.0,
+      "survived": true
+    },
+    {
+      "attack": "ZOO",
+      "orig_f1": 1.0,
+      "adv_f1": 1.0,
+      "f1_drop": 0.0,
+      "orig_accuracy": 1.0,
+      "adv_accuracy": 1.0,
+      "evasion_rate": 0.0,
+      "survived": true
+    },
+    {
+      "attack": "FeatureSqueezing",
+      "orig_f1": 1.0,
+      "adv_f1": 1.0,
+      "f1_drop": 0.0,
+      "orig_accuracy": 1.0,
+      "adv_accuracy": 1.0,
+      "evasion_rate": 0.0,
+      "survived": true,
+      "squeezing_disagreement_rate": 0.0
+    }
+  ],
+  "post_results": [
+    {
+      "attack": "FGSM",
+      "error": "FastGradientMethod requires an estimator derived from <class 'art.estimators.estimator.BaseEstimator'> and <class 'art.estimators.estimator.LossGradientsMixin'>, the provided classifier is an instance of <class 'art.estimators.classification.xgboost.XGBoostClassifier'> and is derived from (<class 'art.estimators.classification.classifier.ClassifierDecisionTree'>,).",
+      "survived": false
+    },
+    {
+      "attack": "PGD",
+      "error": "ProjectedGradientDescent requires an estimator derived from <class 'art.estimators.estimator.BaseEstimator'> and <class 'art.estimators.estimator.LossGradientsMixin'>, the provided classifier is an instance of <class 'art.estimators.classification.xgboost.XGBoostClassifier'> and is derived from (<class 'art.estimators.classification.classifier.ClassifierDecisionTree'>,).",
+      "survived": false
+    },
+    {
+      "attack": "HopSkipJump",
+      "pre_adv_f1": 1.0,
+      "post_adv_f1": 1.0,
+      "delta": 0.0,
+      "clean_f1": 1.0,
+      "survived": true
+    },
+    {
+      "attack": "ZOO",
+      "pre_adv_f1": 1.0,
+      "post_adv_f1": 1.0,
+      "delta": 0.0,
+      "clean_f1": 1.0,
+      "survived": true
+    },
+    {
+      "attack": "FeatureSqueezing",
+      "pre_adv_f1": 1.0,
+      "post_adv_f1": 0.9944,
+      "delta": -0.0056,
+      "clean_f1": 1.0,
+      "survived": true
+    }
+  ],
+  "survived_count": 3,
+  "requirement_met": true
+}

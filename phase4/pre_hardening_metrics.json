@@ -1,0 +1,53 @@
+[
+  {
+    "attack": "FGSM",
+    "orig_f1": 1.0,
+    "adv_f1": 1.0,
+    "f1_drop": 0.0,
+    "orig_accuracy": 1.0,
+    "adv_accuracy": 1.0,
+    "evasion_rate": 0.0,
+    "survived": true
+  },
+  {
+    "attack": "PGD",
+    "orig_f1": 1.0,
+    "adv_f1": 1.0,
+    "f1_drop": 0.0,
+    "orig_accuracy": 1.0,
+    "adv_accuracy": 1.0,
+    "evasion_rate": 0.0,
+    "survived": true
+  },
+  {
+    "attack": "HopSkipJump",
+    "orig_f1": 1.0,
+    "adv_f1": 1.0,
+    "f1_drop": 0.0,
+    "orig_accuracy": 1.0,
+    "adv_accuracy": 1.0,
+    "evasion_rate": 0.0,
+    "survived": true
+  },
+  {
+    "attack": "ZOO",
+    "orig_f1": 1.0,
+    "adv_f1": 1.0,
+    "f1_drop": 0.0,
+    "orig_accuracy": 1.0,
+    "adv_accuracy": 1.0,
+    "evasion_rate": 0.0,
+    "survived": true
+  },
+  {
+    "attack": "FeatureSqueezing",
+    "orig_f1": 1.0,
+    "adv_f1": 1.0,
+    "f1_drop": 0.0,
+    "orig_accuracy": 1.0,
+    "adv_accuracy": 1.0,
+    "evasion_rate": 0.0,
+    "survived": true,
+    "squeezing_disagreement_rate": 0.0
+  }
+]

@@ -1,0 +1,62 @@
+version: "3.9"
+
+# SecOpsAI — Phase 2 infrastructure
+# Starts: Kafka + Zookeeper, Redis Streams, PostgreSQL
+#
+# Usage:
+#   docker-compose up -d
+#   docker-compose logs -f kafka
+#   docker-compose down
+
+services:
+
+  zookeeper:
+    image: confluentinc/cp-zookeeper:7.6.0
+    container_name: secopsai-zookeeper
+    environment:
+      ZOOKEEPER_CLIENT_PORT: 2181
+      ZOOKEEPER_TICK_TIME: 2000
+    ports:
+      - "2181:2181"
+    restart: unless-stopped
+
+  kafka:
+    image: confluentinc/cp-kafka:7.6.0
+    container_name: secopsai-kafka
+    depends_on:
+      - zookeeper
+    ports:
+      - "9092:9092"
+    environment:
+      KAFKA_BROKER_ID: 1
+      KAFKA_ZOOKEEPER_CONNECT: zookeeper:2181
+      KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092
+      KAFKA_OFFSETS_TOPIC_REPLICATION_FACTOR: 1
+      KAFKA_AUTO_CREATE_TOPICS_ENABLE: "true"
+      KAFKA_LOG_RETENTION_HOURS: 24
+    restart: unless-stopped
+
+  redis:
+    image: redis:7-alpine
+    container_name: secopsai-redis
+    ports:
+      - "6379:6379"
+    command: redis-server --maxmemory 256mb --maxmemory-policy allkeys-lru
+    restart: unless-stopped
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: secopsai-postgres
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: secopsai
+      POSTGRES_USER: secopsai
+      POSTGRES_PASSWORD: secopsai_dev_pass   # change in production
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init_db.sql:/docker-entrypoint-initdb.d/init_db.sql
+    restart: unless-stopped
+
+volumes:
+  postgres_data:

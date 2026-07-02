@@ -1,0 +1,15 @@
+{
+  "mean_rule_f1": 0.9804,
+  "mean_ml_f1": 1.0,
+  "improvement": 0.0196,
+  "std_rule_f1": 0.0072,
+  "std_ml_f1": 0.0,
+  "target_met": false,
+  "mcnemar": {
+    "b (rule_right_ml_wrong)": 0,
+    "c (ml_right_rule_wrong)": 36,
+    "statistic": 34.0278,
+    "p_value": 0.0,
+    "significant_p005": true
+  }
+}

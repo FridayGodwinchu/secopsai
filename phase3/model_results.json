@@ -1,0 +1,46 @@
+{
+  "baseline": {
+    "f1": 0.0306
+  },
+  "ml_model": {
+    "f1": 0.8453,
+    "precision": 0.7418,
+    "recall": 0.9825,
+    "improvement": 0.8147,
+    "target_met": true,
+    "params": {
+      "n_estimators": 300,
+      "max_depth": 6,
+      "learning_rate": 0.05,
+      "subsample": 0.8,
+      "colsample_bytree": 0.8,
+      "scale_pos_weight": 62.50774731823599,
+      "use_label_encoder": false,
+      "eval_metric": "logloss",
+      "random_state": 42,
+      "n_jobs": -1
+    }
+  },
+  "top_features": [
+    {
+      "feature": "fwd_packet_length_mean",
+      "f1_drop": 0.6793
+    },
+    {
+      "feature": "flow_duration_ms",
+      "f1_drop": 0.0332
+    },
+    {
+      "feature": "fwd_iat_std",
+      "f1_drop": 0.0179
+    },
+    {
+      "feature": "packet_length_variance",
+      "f1_drop": 0.0173
+    },
+    {
+      "feature": "bwd_packet_length_mean",
+      "f1_drop": 0.0047
+    }
+  ]
+}

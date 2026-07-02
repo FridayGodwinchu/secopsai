@@ -1,0 +1,42 @@
+name: SecOpsAI — Detection Regression Tests
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install fastapi uvicorn pydantic python-jose sqlalchemy \
+                      psycopg2-binary xgboost numpy scikit-learn \
+                      httpx pytest pytest-cov
+
+      - name: Copy model file
+        run: |
+          mkdir -p phase5/models
+          cp phase3/models/xgboost_detector.json phase5/models/ 2>/dev/null || true
+
+      - name: Run detection regression tests
+        run: |
+          cd phase5
+          pytest tests/ --cov=app --cov-report=term-missing -v
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-report
+          path: phase5/.coverage
